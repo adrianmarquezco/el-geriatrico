@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   const pack = SUPPLY_PACKS[supplyType]
   if (!pack) return NextResponse.json({ error: 'Tipo inválido' }, { status: 400 })
 
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 

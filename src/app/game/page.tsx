@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import GameDashboard from '@/components/game/GameDashboard'
 
 export default async function GamePage() {
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 

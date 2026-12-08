@@ -5,7 +5,7 @@ export async function POST(request: Request) {
   const { value, type } = await request.json() as { value: number; type: 'money' | 'xp' }
   if (!value || value <= 0 || value > 500) return NextResponse.json({ error: 'Invalid' }, { status: 400 })
 
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
